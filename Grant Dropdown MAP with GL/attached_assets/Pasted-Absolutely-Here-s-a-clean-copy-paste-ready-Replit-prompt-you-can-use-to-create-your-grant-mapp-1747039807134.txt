@@ -1,0 +1,66 @@
+Absolutely! Here's a clean, copy-paste-ready **Replit prompt** you can use to create your grant mapping software that processes all three Excel files:
+
+---
+
+## ✅ Replit Prompt (for building grant mapping software)
+
+**Title:** Grant Mapping & Reconciliation Tool for FY 2023 (3 Excel Files)
+
+**Prompt:**
+
+> Build a Python software in Replit using `pandas` and `openpyxl` that processes and reconciles drawdown data across three Excel files for FY 2023:
+>
+> ### 📁 Input Files:
+>
+> 1. `Blackfeet_Drawdown supporting Detail for FY 2023 Updated.xlsx` — contains grant drawdown data.
+> 2. `bank statement FY 2023.xlsx` — contains actual bank deposits.
+> 3. `BFHA_Updated Serenic GL_FY2023.xlsx` — contains general ledger entries.
+>
+> ---
+>
+> ### 🔄 Functionality:
+>
+> #### 🏦 1. Bank Reconciliation:
+>
+> Match each drawdown record from file 1 to the bank statement in file 2 using:
+>
+> * **Date Match:** `Bank Date` (file 1, column A) with `Date` (file 2, column A)
+> * **Amount Match:** `Voucher Amount` (file 1, column H) with `Deposit` (file 2, column G)
+> * **Description Match:** `Description` in file 2 (column C) must start with `"MISC PAY XXXXX2463860103"`
+>
+> ✅ If matched:
+>
+> * Fill `Grant Project No.` from file 1 (column B) into column **I** of file 2.
+>
+> #### 📘 2. GL Mapping:
+>
+> Match each drawdown record from file 1 to the general ledger in file 3 using:
+>
+> * **GL Code Match:** `G/L Account No` (file 3, column A) must equal `440100`
+> * **Date Match:** `Posting Date` (file 3, column H) with `Bank Date` (file 1, column A)
+> * **Amount Match:** `Credit Amount` (file 3, column J) with `Voucher Amount` (file 1, column H)
+>
+> ✅ If matched:
+>
+> * Fill `Grant Project No.` from file 1 (column B) into column **AE** of file 3.
+>
+> ---
+>
+> ### 💾 Output:
+>
+> * Print the number of successful matches in both bank and GL files.
+> * Save two new Excel files:
+>
+>   * `bank statement FY 2023 - Updated.xlsx`
+>   * `BFHA_Updated Serenic GL_FY2023 - Mapped.xlsx`
+>
+> ---
+>
+> ### 📚 Requirements:
+>
+> * Use `pandas` and `openpyxl`
+> * Handle partial matches gracefully and log unmatched records (optional enhancement)
+
+---
+
+Let me know when you're ready for the full Python script to run this logic in Replit.

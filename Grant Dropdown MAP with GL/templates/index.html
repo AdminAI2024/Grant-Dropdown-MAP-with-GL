@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Mapping & Reconciliation Tool</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h2 class="text-center">Grant Mapping & Reconciliation Tool</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">This tool processes and reconciles grant drawdown data across three Excel files.</p>
+                        
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <div class="card mb-4 mt-4">
+                            <div class="card-header">
+                                <h4>Upload Your Excel Files</h4>
+                            </div>
+                            <div class="card-body">
+                                <form action="{{ url_for('upload_files') }}" method="post" enctype="multipart/form-data">
+                                    <div class="mb-3">
+                                        <label for="drawdown_file" class="form-label">
+                                            <strong>1. Drawdown File</strong> 
+                                            <small class="text-muted">(Contains grant drawdown data)</small>
+                                        </label>
+                                        <input type="file" class="form-control" id="drawdown_file" name="drawdown_file" accept=".xlsx,.xls" required>
+                                        <div class="form-text">Example filename: Blackfeet_Drawdown supporting Detail for FY 2023 Updated.xlsx</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="bank_file" class="form-label">
+                                            <strong>2. Bank Statement File</strong>
+                                            <small class="text-muted">(Contains actual bank deposits)</small>
+                                        </label>
+                                        <input type="file" class="form-control" id="bank_file" name="bank_file" accept=".xlsx,.xls" required>
+                                        <div class="form-text">Example filename: bank statement FY 2023.xlsx</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="gl_file" class="form-label">
+                                            <strong>3. General Ledger File</strong>
+                                            <small class="text-muted">(Contains general ledger entries)</small>
+                                        </label>
+                                        <input type="file" class="form-control" id="gl_file" name="gl_file" accept=".xlsx,.xls" required>
+                                        <div class="form-text">Example filename: BFHA_Updated Serenic GL_FY2023.xlsx</div>
+                                    </div>
+                                    
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">Process Files</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h4>Required Columns in Your Files</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h5>Drawdown File</h5>
+                                        <ul class="list-group mb-3">
+                                            <li class="list-group-item">Bank Date (Column A)</li>
+                                            <li class="list-group-item">Grant Project No. (Column B)</li>
+                                            <li class="list-group-item">Drawdown Voucher No (Column C)</li>
+                                            <li class="list-group-item">Request Date (Column D)</li>
+                                            <li class="list-group-item">LOCCS Pgrm Area (Column E)</li>
+                                            <li class="list-group-item">Grantee Org. TIN (Column F)</li>
+                                            <li class="list-group-item">S No (Column G)</li>
+                                            <li class="list-group-item">Voucher Amount (Column H)</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h5>Bank Statement File</h5>
+                                        <ul class="list-group mb-3">
+                                            <li class="list-group-item">Date (Column A)</li>
+                                            <li class="list-group-item">Account Classification (Column B)</li>
+                                            <li class="list-group-item">Description (Column C)</li>
+                                            <li class="list-group-item">Check No (Column D)</li>
+                                            <li class="list-group-item">Name on Check (Column E)</li>
+                                            <li class="list-group-item">Withdrawal (Column F)</li>
+                                            <li class="list-group-item">Deposit (Column G)</li>
+                                            <li class="list-group-item">Balance (Column H)</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h5>GL File</h5>
+                                        <ul class="list-group mb-3">
+                                            <li class="list-group-item">G/L Account No (Column A)</li>
+                                            <li class="list-group-item">Posting Date (Column H)</li>
+                                            <li class="list-group-item">Credit Amount (Column J)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h4>How It Works</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5>Bank Reconciliation</h5>
+                        <p>Matches each drawdown record to the bank statement using:</p>
+                        <ul>
+                            <li><strong>Date Match:</strong> Bank Date with Date</li>
+                            <li><strong>Amount Match:</strong> Voucher Amount with Deposit</li>
+                            <li><strong>Description Match:</strong> Description must start with "MISC PAY XXXXX2463860103"</li>
+                        </ul>
+                        
+                        <h5>GL Mapping</h5>
+                        <p>Matches each drawdown record to the general ledger using:</p>
+                        <ul>
+                            <li><strong>GL Code Match:</strong> G/L Account No must equal "440100"</li>
+                            <li><strong>Date Match:</strong> Posting Date with Bank Date</li>
+                            <li><strong>Amount Match:</strong> Credit Amount with Voucher Amount</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

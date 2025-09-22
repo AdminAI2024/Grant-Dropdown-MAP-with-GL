@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Mapping Results</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="text-center">Processing Complete</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-success mb-4">
+                            <h4 class="alert-heading">Files Processed Successfully!</h4>
+                            <p>Your grant mapping and reconciliation has been completed. You can download the updated files below.</p>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header">
+                                        <h5>Bank Statement Results</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <h6 class="mb-2">Successful Matches:</h6>
+                                            <div class="alert alert-info">
+                                                <strong class="display-4">{{ bank_matches }}</strong>
+                                                <div>records matched and updated</div>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid">
+                                            <a href="{{ url_for('download_file', filename=bank_output_file) }}" class="btn btn-primary">
+                                                <i class="bi bi-download me-2"></i> Download Updated Bank Statement
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header">
+                                        <h5>General Ledger Results</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <h6 class="mb-2">Successful Matches:</h6>
+                                            <div class="alert alert-info">
+                                                <strong class="display-4">{{ gl_matches }}</strong>
+                                                <div>records matched and updated</div>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid">
+                                            <a href="{{ url_for('download_file', filename=gl_output_file) }}" class="btn btn-primary">
+                                                <i class="bi bi-download me-2"></i> Download Updated GL File
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mb-4">
+                            <h5>What Happened?</h5>
+                            <p>The tool has analyzed your files and performed the following operations:</p>
+                            <ol>
+                                <li>Matched drawdown records to bank statement entries based on date, amount, and description</li>
+                                <li>Filled in Grant Project No. for matching bank entries</li>
+                                <li>Matched drawdown records to GL entries based on GL account code, date, and amount</li>
+                                <li>Filled in Grant Project No. for matching GL entries</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i> Process Another Set of Files
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
